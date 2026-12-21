@@ -1,6 +1,6 @@
 class Solution {
 public:
-   int helper(vector<int>& nums,int& drops,int idx,int size){
+   int helper(vector<int>& nums,int drops,int idx,int size){
 
     if(idx >= size){
         return drops;
@@ -22,9 +22,8 @@ public:
 
 bool check(vector<int>& nums){
 
-    int drop_count = 0;
     int n = (int)nums.size();
-    int drops = helper(nums,drop_count,0,n);
+    int drops = helper(nums,0,0,n);
 
     return (drops > 1)?false:true;
 }
