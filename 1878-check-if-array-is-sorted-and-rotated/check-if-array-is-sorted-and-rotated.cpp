@@ -1,23 +1,31 @@
 class Solution {
 public:
-    bool check(vector<int>& nums) {
+   int helper(vector<int>& nums,int& drops,int idx,int size){
 
-        int n = nums.size();
+    if(idx >= size){
+        return drops;
+    }   
 
-        int drops = 0;
-
-        for(int i = 0; i<n; i++){
-
-            if(nums[i] > nums[(i+1)%n]){
-                drops++;
-                if(drops > 1){
-                    return false;
-                }
-            }
-
-        }
-
-        return true;
-
+    if(drops > 1){
+        return drops;
     }
+
+    if(nums[idx] > nums[(idx + 1)%size]){
+        drops++;
+    }
+
+    return helper(nums,drops,idx+1,size);
+
+}
+
+
+
+bool check(vector<int>& nums){
+
+    int drop_count = 0;
+    int n = (int)nums.size();
+    int drops = helper(nums,drop_count,0,n);
+
+    return (drops > 1)?false:true;
+}
 };
