@@ -2,12 +2,13 @@ class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
         int size = (int)nums.size();
-        vector<int> v(size);
+        k = k%size;
 
-        for(int i =0; i< size; i++){
-            v[(i+k)%size] = nums[i];
-        }
+        if(k == 0) return ;
 
-        nums = v;
+        reverse(nums.begin(),nums.end());
+        reverse(nums.begin(),nums.begin() + k);
+        reverse(nums.begin() + k, nums.end());
+        
     }
 };
